@@ -61,3 +61,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-openorange-assistant.ps1
 
 Without `-RequireAssistant`, both scripts skip the assistant-specific work when
 the folders are absent.
+
+## Distribution hygiene
+
+The assistant's JavaScript bundles ship with source maps that embed the original
+TypeScript sources. `package-win.ps1` strips every `*.map` file from the
+assistant and bridge folders in the product payload before building the
+installer, and `run-product.ps1` does the same when syncing the extensions.
+Never distribute an installer, payload, or archive that still contains maps
+under these folders.
+
+The open-source repository never contains the assistant folders or their source
+maps. Keep them out of public commits and public build artifacts.

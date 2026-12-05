@@ -17,6 +17,34 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+function Initialize-BuildSourceVersion {
+    param(
+        [string]$RepositoryRoot
+    )
+
+    if (-not [string]::IsNullOrWhiteSpace($env:BUILD_SOURCEVERSION) -and $env:BUILD_SOURCEVERSION -match '^[0-9a-fA-F]{40}$') {
+        return
+    }
+
+    $commit = $null
+    if (Test-Path (Join-Path $RepositoryRoot ".git")) {
+        try {
+            $commit = (& git -C $RepositoryRoot rev-parse HEAD 2>$null | Select-Object -First 1).Trim()
+        } catch {
+            $commit = $null
+        }
+    }
+
+    if ($commit -notmatch '^[0-9a-fA-F]{40}$') {
+        # VS Code's build tasks require a 40-character commit value even when
+        # the source tree is a snapshot without Git metadata.
+        $commit = '0000000000000000000000000000000000000000'
+    }
+
+    $env:BUILD_SOURCEVERSION = $commit
+    Write-Host "Using build commit: $commit" -ForegroundColor DarkGray
+}
+
 function Initialize-NodeToolchain {
     param(
         [string]$PreferredNodeHome
@@ -108,7 +136,8 @@ function Ensure-Win32Executable {
 
 function Get-DirectoryManifest {
     param(
-        [string]$Path
+        [string]$Path,
+        [switch]$ExcludeSourceMaps
     )
 
     if (-not (Test-Path $Path)) {
@@ -118,24 +147,27 @@ function Get-DirectoryManifest {
     $normalizedRoot = (Resolve-Path $Path).Path.TrimEnd('\', '/')
     $rootPrefixLength = $normalizedRoot.Length + 1
 
-    return Get-ChildItem -LiteralPath $normalizedRoot -Recurse -File -Force | ForEach-Object {
-        $relativePath = $_.FullName.Substring($rootPrefixLength).Replace('\', '/')
-        "{0}|{1}|{2}" -f $relativePath, $_.Length, $_.LastWriteTimeUtc.Ticks
-    } | Sort-Object
+    return Get-ChildItem -LiteralPath $normalizedRoot -Recurse -File -Force |
+        Where-Object { -not $ExcludeSourceMaps -or $_.Extension -ne '.map' } |
+        ForEach-Object {
+            $relativePath = $_.FullName.Substring($rootPrefixLength).Replace('\', '/')
+            "{0}|{1}|{2}" -f $relativePath, $_.Length, $_.LastWriteTimeUtc.Ticks
+        } | Sort-Object
 }
 
 function Test-DirectoryContentMatches {
     param(
         [string]$SourcePath,
-        [string]$DestinationPath
+        [string]$DestinationPath,
+        [switch]$ExcludeSourceMaps
     )
 
     if (-not (Test-Path $SourcePath) -or -not (Test-Path $DestinationPath)) {
         return $false
     }
 
-    $sourceManifest = @(Get-DirectoryManifest -Path $SourcePath)
-    $destinationManifest = @(Get-DirectoryManifest -Path $DestinationPath)
+    $sourceManifest = @(Get-DirectoryManifest -Path $SourcePath -ExcludeSourceMaps:$ExcludeSourceMaps)
+    $destinationManifest = @(Get-DirectoryManifest -Path $DestinationPath -ExcludeSourceMaps:$ExcludeSourceMaps)
 
     if ($sourceManifest.Count -ne $destinationManifest.Count) {
         return $false
@@ -148,6 +180,25 @@ function Test-DirectoryContentMatches {
     }
 
     return $true
+}
+
+function Remove-ExtensionSourceMaps {
+    param(
+        [string]$ExtensionPath
+    )
+
+    if (-not (Test-Path $ExtensionPath)) {
+        return
+    }
+
+    $maps = @(Get-ChildItem -LiteralPath $ExtensionPath -Recurse -File -Filter *.map -Force -ErrorAction SilentlyContinue)
+    foreach ($map in $maps) {
+        Remove-Item -LiteralPath $map.FullName -Force
+    }
+
+    if ($maps.Count -gt 0) {
+        Write-Host ("Removed {0} source map file(s) from {1}." -f $maps.Count, (Split-Path -Leaf $ExtensionPath)) -ForegroundColor DarkGray
+    }
 }
 
 function Sync-CustomBuiltInExtensions {
@@ -181,7 +232,13 @@ function Sync-CustomBuiltInExtensions {
             continue
         }
 
-        if (Test-DirectoryContentMatches -SourcePath $sourcePath -DestinationPath $destinationPath) {
+        if (Test-Path $destinationPath) {
+            # Keep source maps out of the product payload even when the
+            # destination was synced before this stripping step existed.
+            Remove-ExtensionSourceMaps -ExtensionPath $destinationPath
+        }
+
+        if (Test-DirectoryContentMatches -SourcePath $sourcePath -DestinationPath $destinationPath -ExcludeSourceMaps) {
             Write-Host "Built-in extension already up to date: $extensionName" -ForegroundColor DarkGray
             continue
         }
@@ -191,6 +248,7 @@ function Sync-CustomBuiltInExtensions {
         }
 
         Copy-Item -LiteralPath $sourcePath -Destination $destinationPath -Recurse -Force
+        Remove-ExtensionSourceMaps -ExtensionPath $destinationPath
         Write-Host "Synced built-in extension: $extensionName" -ForegroundColor Cyan
     }
 }
@@ -410,6 +468,8 @@ $doctorScript = Join-Path $root "scripts\doctor.ps1"
 $vscodeRoot = Join-Path $root "upstream\vscode"
 $nodeModulesPath = Join-Path $vscodeRoot "node_modules"
 $productDir = Get-Win32ProductDir -RootPath $root -PackageArch $Arch
+
+Initialize-BuildSourceVersion -RepositoryRoot $root
 
 if ([string]::IsNullOrWhiteSpace($NodeHome)) {
     $defaultNodeHome = Join-Path $rootDrive "DevTools\node-v22.22.1-win-x64"

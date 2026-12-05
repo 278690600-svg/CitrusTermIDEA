@@ -42,6 +42,26 @@ For a private full build, verify the folders before packaging:
 powershell -ExecutionPolicy Bypass -File .\scripts\test-openorange-assistant.ps1 -RequireAssistant
 ```
 
+### Source map stripping
+
+The assistant's JavaScript bundles ship with source maps that embed the original
+TypeScript sources. `package-win.ps1` removes every `*.map` file from the
+assistant and bridge folders in the product payload before the installer is
+built. The step also runs with `-SkipCompile`, so reusing an existing payload
+cannot leak maps into a new installer. `run-product.ps1` applies the same rule
+when it syncs the optional extensions into the product directory.
+
+Do not distribute an installer or product payload that still contains maps under
+`resources\app\extensions\open-orange` or the two bridge extension folders.
+
+The packaging script also sets `BUILD_SOURCEVERSION` from the current Git commit.
+If the source tree is a snapshot without Git metadata, it falls back to a zero
+hash so the Inno Setup task can still run.
+
+The packaged app keeps the upstream `LICENSE.txt` and `ThirdPartyNotices.txt`
+and adds `LICENSE-CITRUSTERM.txt` plus `THIRD_PARTY_NOTICES.md` at
+`resources\app`.
+
 ## Output
 
 Installers are copied to:

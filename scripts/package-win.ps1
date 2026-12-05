@@ -15,6 +15,34 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+function Initialize-BuildSourceVersion {
+    param(
+        [string]$RepositoryRoot
+    )
+
+    if (-not [string]::IsNullOrWhiteSpace($env:BUILD_SOURCEVERSION) -and $env:BUILD_SOURCEVERSION -match '^[0-9a-fA-F]{40}$') {
+        return
+    }
+
+    $commit = $null
+    if (Test-Path (Join-Path $RepositoryRoot ".git")) {
+        try {
+            $commit = (& git -C $RepositoryRoot rev-parse HEAD 2>$null | Select-Object -First 1).Trim()
+        } catch {
+            $commit = $null
+        }
+    }
+
+    if ($commit -notmatch '^[0-9a-fA-F]{40}$') {
+        # VS Code's packaging tasks require a 40-character commit value even
+        # when the source tree is a snapshot without Git metadata.
+        $commit = '0000000000000000000000000000000000000000'
+    }
+
+    $env:BUILD_SOURCEVERSION = $commit
+    Write-Host "Using build commit: $commit" -ForegroundColor DarkGray
+}
+
 function Initialize-NodeToolchain {
     param(
         [string]$PreferredNodeHome
@@ -122,12 +150,49 @@ function Ensure-Win32Tools {
     Invoke-CheckedCommand -Script { npm run gulp ("vscode-win32-{0}-inno-updater" -f $PackageArch) } -FailureMessage "win32 inno updater build failed."
 }
 
+function Remove-ProprietarySourceMaps {
+    param(
+        [string]$ExtensionsRootPath
+    )
+
+    # The closed-source assistant ships source maps that embed its original
+    # TypeScript sources. Strip them from the payload before it is packaged.
+    $proprietaryExtensions = @(
+        "open-orange",
+        "openorange-assistant-bootstrap",
+        "openorange-kernel-bridge"
+    )
+
+    $removedCount = 0
+    [int64]$removedBytes = 0
+
+    foreach ($extensionName in $proprietaryExtensions) {
+        $extensionPath = Join-Path $ExtensionsRootPath $extensionName
+        if (-not (Test-Path $extensionPath)) {
+            continue
+        }
+
+        $maps = @(Get-ChildItem -LiteralPath $extensionPath -Recurse -File -Filter *.map -Force -ErrorAction SilentlyContinue)
+        foreach ($map in $maps) {
+            $removedBytes += $map.Length
+            Remove-Item -LiteralPath $map.FullName -Force
+            $removedCount++
+        }
+    }
+
+    if ($removedCount -gt 0) {
+        Write-Host ("Removed {0} source map file(s) ({1:N1} MB) from proprietary extensions." -f $removedCount, ($removedBytes / 1MB)) -ForegroundColor Cyan
+    }
+}
+
 $root = Split-Path -Parent $PSScriptRoot
 $rootDrive = [System.IO.Path]::GetPathRoot($root)
 $bootstrapScript = Join-Path $root "scripts\bootstrap.ps1"
 $doctorScript = Join-Path $root "scripts\doctor.ps1"
 $vscodeRoot = Join-Path $root "upstream\vscode"
 $nodeModulesPath = Join-Path $vscodeRoot "node_modules"
+
+Initialize-BuildSourceVersion -RepositoryRoot $root
 
 if ([string]::IsNullOrWhiteSpace($NodeHome)) {
     $defaultNodeHome = Join-Path $rootDrive "DevTools\node-v22.22.1-win-x64"
@@ -205,6 +270,21 @@ try {
 
     Ensure-Win32Executable -VscodeRootPath $vscodeRoot -PackageArch $Arch
     Ensure-Win32Tools -VscodeRootPath $vscodeRoot -PackageArch $Arch
+
+    $payloadAppRoot = Join-Path (Get-Win32PackageOutputDir -VscodeRootPath $vscodeRoot -PackageArch $Arch) "resources\app"
+    $payloadExtensionsRoot = Join-Path $payloadAppRoot "extensions"
+    Remove-ProprietarySourceMaps -ExtensionsRootPath $payloadExtensionsRoot
+
+    # Keep the project license and third-party summary in the installed app.
+    $projectLicensePath = Join-Path $root "LICENSE"
+    if (Test-Path $projectLicensePath) {
+        Copy-Item -LiteralPath $projectLicensePath -Destination (Join-Path $payloadAppRoot "LICENSE-CITRUSTERM.txt") -Force
+    }
+
+    $projectNoticesPath = Join-Path $root "THIRD_PARTY_NOTICES.md"
+    if (Test-Path $projectNoticesPath) {
+        Copy-Item -LiteralPath $projectNoticesPath -Destination (Join-Path $payloadAppRoot "THIRD_PARTY_NOTICES.md") -Force
+    }
 
     Write-Host "Building win32 installer..." -ForegroundColor Cyan
     Invoke-CheckedCommand -Script { npm run gulp ("vscode-win32-{0}-{1}-setup" -f $Arch, $InstallTarget) } -FailureMessage "win32 setup build failed."

@@ -32,6 +32,20 @@ cd upstream\vscode
 npm run compile-check-ts-native
 ```
 
+## Distribution Check
+
+For a private build that includes the assistant, confirm the product payload has
+no source maps before shipping:
+
+```powershell
+Get-ChildItem .\upstream\VSCode-win32-x64\resources\app\extensions\open-orange `
+  -Recurse -File -Filter *.map
+```
+
+The command should return no files. Repeat it for
+`openorange-assistant-bootstrap` and `openorange-kernel-bridge`. The packaging
+script performs this stripping automatically; the check is a final safety net.
+
 ## Manual Smoke Test
 
 After the checks pass, launch the dev build:

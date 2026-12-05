@@ -4,7 +4,7 @@
 	<metadata_license>@@LICENSE@@</metadata_license>
 	<project_license>@@LICENSE@@</project_license>
 	<name>@@NAME_LONG@@</name>
-	<url type="homepage">https://github.com/citrusterm/citrusterm</url>
+	<url type="homepage">https://github.com/278690600-svg/CitrusTermIDEA</url>
 	<summary>CitrusTerm IDE. Code editing with a built-in assistant.</summary>
 	<description>
 		<p>CitrusTerm IDE is an AI-assisted code editor built on VS Code OSS. It combines the familiar editing experience with a built-in assistant and a local Rust kernel.</p>

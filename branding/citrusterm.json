@@ -71,11 +71,11 @@
   },
   "license": {
     "name": "MIT",
-    "url": "https://github.com/citrusterm/citrusterm/blob/main/LICENSE",
-    "serverUrl": "https://github.com/citrusterm/citrusterm/blob/main/LICENSE"
+    "url": "https://github.com/278690600-svg/CitrusTermIDEA/blob/main/LICENSE",
+    "serverUrl": "https://github.com/278690600-svg/CitrusTermIDEA/blob/main/LICENSE"
   },
   "links": {
-    "reportIssueUrl": "https://github.com/citrusterm/citrusterm/issues/new"
+    "reportIssueUrl": "https://github.com/278690600-svg/CitrusTermIDEA/issues/new"
   },
   "extensionsGallery": {
     "serviceUrl": "https://open-vsx.org/vscode/gallery",

@@ -58,6 +58,15 @@ cd CitrusTermIDEA
 powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 ```
 
+> **Windows path length:** clone into a short path such as
+> `C:\src\CitrusTermIDEA`. Some VS Code test snapshots have long file names, and
+> deep clone paths can exceed the 260-character Windows limit. If needed,
+> enable long paths before cloning:
+>
+> ```powershell
+> git config --global core.longpaths true
+> ```
+
 `scripts\dev.ps1` will:
 
 - use `D:\DevTools\node-v22.22.1-win-x64` when it exists, otherwise `node` from

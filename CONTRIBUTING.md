@@ -23,16 +23,15 @@ Requirements:
 Clone and start:
 
 ```powershell
-git clone --recurse-submodules <repository-url>
-cd citrusterm
+git clone https://github.com/278690600-svg/CitrusTermIDEA.git
+cd CitrusTermIDEA
 powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 ```
 
-If `upstream/vscode` is empty:
-
-```powershell
-git submodule update --init --recursive
-```
+> **Windows path length:** clone into a short path such as
+> `C:\src\CitrusTermIDEA`. Some VS Code test snapshots have long file names, and
+> deep clone paths can exceed the 260-character Windows limit. If needed, enable
+> long paths first with `git config --global core.longpaths true`.
 
 The dev script installs dependencies when needed, prepares the Electron runtime,
 and starts the app with `.citrusterm-dev` as the user data directory.
