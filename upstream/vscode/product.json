@@ -1,0 +1,145 @@
+{
+	"nameShort": "CitrusTerm",
+	"nameLong": "CitrusTerm IDE",
+	"applicationName": "citrusterm",
+	"dataFolderName": ".citrusterm",
+	"win32MutexName": "citrusterm",
+	"licenseName": "MIT",
+	"licenseUrl": "https://github.com/citrusterm/citrusterm/blob/main/LICENSE",
+	"serverLicenseUrl": "https://github.com/citrusterm/citrusterm/blob/main/LICENSE",
+	"serverGreeting": [],
+	"serverLicense": [],
+	"serverLicensePrompt": "",
+	"serverApplicationName": "citrusterm-server",
+	"serverDataFolderName": ".citrusterm-server",
+	"tunnelApplicationName": "citrusterm-tunnel",
+	"win32DirName": "CitrusTerm",
+	"win32NameVersion": "CitrusTerm IDE",
+	"win32RegValueName": "CitrusTerm",
+	"win32x64AppId": "{{88C89B65-3511-4C3F-A52D-BD9DC1E1FFA2}",
+	"win32arm64AppId": "{{F397D8A4-FCE2-428A-BB1F-638446232B1B}",
+	"win32x64UserAppId": "{{721397E9-18BC-4714-8A67-7592553C7DA1}",
+	"win32arm64UserAppId": "{{68469304-E486-4F26-A6E8-2A9468E72788}",
+	"win32AppUserModelId": "CitrusTerm.IDE",
+	"win32ShellNameShort": "CitrusTerm",
+	"win32TunnelServiceMutex": "citrusterm-tunnelservice",
+	"win32TunnelMutex": "citrusterm-tunnel",
+	"darwinBundleIdentifier": "com.citrusterm.ide",
+	"darwinProfileUUID": "886F5951-CEC8-4BFA-8D94-2E97ACB4E3B0",
+	"darwinProfilePayloadUUID": "60F7081A-926A-4BCB-BD04-98D894CC2E19",
+	"linuxIconName": "citrusterm",
+	"licenseFileName": "LICENSE.txt",
+	"reportIssueUrl": "https://github.com/citrusterm/citrusterm/issues/new",
+	"nodejsRepository": "https://nodejs.org",
+	"urlProtocol": "citrusterm",
+	"defaultChatAgent": {
+		"extensionId": "",
+		"chatExtensionId": "",
+		"chatExtensionOutputId": "",
+		"chatExtensionOutputExtensionStateCommand": "",
+		"documentationUrl": "",
+		"skusDocumentationUrl": "",
+		"publicCodeMatchesUrl": "",
+		"manageSettingsUrl": "",
+		"managePlanUrl": "",
+		"manageOverageUrl": "",
+		"upgradePlanUrl": "",
+		"signUpUrl": "",
+		"termsStatementUrl": "",
+		"privacyStatementUrl": "",
+		"provider": {
+			"default": {
+				"id": "",
+				"name": ""
+			},
+			"enterprise": {
+				"id": "",
+				"name": ""
+			},
+			"google": {
+				"id": "",
+				"name": ""
+			},
+			"apple": {
+				"id": "",
+				"name": ""
+			}
+		},
+		"providerExtensionId": "",
+		"providerUriSetting": "",
+		"providerScopes": [],
+		"entitlementUrl": "",
+		"entitlementSignupLimitedUrl": "",
+		"tokenEntitlementUrl": "",
+		"mcpRegistryDataUrl": "",
+		"chatQuotaExceededContext": "",
+		"completionsQuotaExceededContext": "",
+		"walkthroughCommand": "",
+		"completionsMenuCommand": "",
+		"completionsRefreshTokenCommand": "",
+		"chatRefreshTokenCommand": "",
+		"generateCommitMessageCommand": "",
+		"resolveMergeConflictsCommand": "",
+		"completionsAdvancedSetting": "",
+		"completionsEnablementSetting": "",
+		"nextEditSuggestionsSetting": ""
+	},
+	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
+	"builtInExtensions": [
+		{
+			"name": "ms-vscode.js-debug-companion",
+			"version": "1.1.3",
+			"sha256": "7380a890787452f14b2db7835dfa94de538caf358ebc263f9d46dd68ac52de93",
+			"repo": "https://github.com/microsoft/vscode-js-debug-companion",
+			"metadata": {
+				"id": "99cb0b7f-7354-4278-b8da-6cc79972169d",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		},
+		{
+			"name": "ms-vscode.js-debug",
+			"version": "1.112.0",
+			"sha256": "c24322931434940938f8cf76ebc3dac1e95a5539b9625b165b6672d7f7eafea8",
+			"repo": "https://github.com/microsoft/vscode-js-debug",
+			"metadata": {
+				"id": "25629058-ddac-4e17-abba-74678e126c5d",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		},
+		{
+			"name": "ms-vscode.vscode-js-profile-table",
+			"version": "1.0.10",
+			"sha256": "7361748ddf9fd09d8a2ed1f2a2d7376a2cf9aae708692820b799708385c38e08",
+			"repo": "https://github.com/microsoft/vscode-js-profile-visualizer",
+			"metadata": {
+				"id": "7e52b41b-71ad-457b-ab7e-0620f1fc4feb",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		}
+	],
+	"extensionsGallery": {
+		"serviceUrl": "https://open-vsx.org/vscode/gallery",
+		"itemUrl": "https://open-vsx.org/vscode/item"
+	},
+	"linkProtectionTrustedDomains": [
+		"https://open-vsx.org"
+	]
+}

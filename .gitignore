@@ -1,0 +1,21 @@
+upstream/vscode/node_modules/
+upstream/vscode/.build/
+upstream/vscode/out*/
+upstream/vscode/.eslintcache
+upstream/VSCode-*/
+upstream/vscode/.cache/
+upstream/vscode/.yarn/
+# Proprietary assistant extensions are distributed separately and are not part
+# of the open-source repository. Authorized builds can place them here locally.
+upstream/vscode/extensions/open-orange/
+upstream/vscode/extensions/openorange-assistant-bootstrap/
+upstream/vscode/extensions/openorange-kernel-bridge/
+native/target/
+.citrusterm-dev*/
+.openorange-dev*/
+CitrusTerm-dist/
+OpenOrange-dist/
+.omo/
+scripts/__pycache__/
+__pycache__/
+*.pyc

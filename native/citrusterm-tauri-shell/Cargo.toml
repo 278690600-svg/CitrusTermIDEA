@@ -1,0 +1,16 @@
+[package]
+name = "citrusterm-tauri-shell"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A thin Tauri shell that talks directly to the shared CitrusTerm Rust kernel."
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.5" }
+
+[dependencies]
+citrusterm-kernel-core = { path = "../citrusterm-kernel-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.5" }

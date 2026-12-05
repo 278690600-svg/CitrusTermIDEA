@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CitrusTerm Tauri Shell</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <p class="eyebrow">CitrusTerm</p>
+          <h1>Tauri Workbench</h1>
+        </div>
+        <div class="toolbar">
+          <label class="field">
+            <span>Workspace</span>
+            <input id="workspaceRoot" type="text" placeholder="D:\repo" />
+          </label>
+          <label class="field">
+            <span>Query</span>
+            <input id="workspaceQuery" type="text" placeholder="kernel" />
+          </label>
+          <div class="toolbar-actions">
+            <button id="refreshExplorerButton" class="ghost">Refresh Explorer</button>
+            <button id="overviewButton" class="ghost">Project Overview</button>
+            <button id="contextButton" class="primary">Prepare Context</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workbench">
+        <aside class="pane pane-left">
+          <div class="pane-header">
+            <h2>Explorer</h2>
+            <span id="explorerMeta">0 items</span>
+          </div>
+          <div id="fileTree" class="tree"></div>
+        </aside>
+
+        <section class="pane pane-center">
+          <div class="pane-header">
+            <div>
+              <h2 id="editorTitle">No file selected</h2>
+              <p id="editorMeta">Pick a file from the explorer to open it.</p>
+            </div>
+            <div class="editor-actions">
+              <button id="reloadFileButton" class="ghost" disabled>Reload</button>
+              <button id="saveFileButton" class="primary" disabled>Save</button>
+            </div>
+          </div>
+          <textarea id="editorArea" class="editor" spellcheck="false" placeholder="Open a file to start editing."></textarea>
+        </section>
+
+        <aside class="pane pane-right">
+          <div class="pane-header">
+            <div>
+              <h2>Project Brain</h2>
+              <p id="kernelVersion">Booting...</p>
+            </div>
+            <span id="statusText" data-tone="idle">Starting</span>
+          </div>
+
+          <section class="stack">
+            <article class="card">
+              <div class="card-header">
+                <h3>Kernel</h3>
+                <span id="capabilityCount">0 capabilities</span>
+              </div>
+              <ul id="capabilitiesList" class="pill-list"></ul>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Project Summary</h3>
+                <button id="refreshSummaryButton" class="ghost small">Refresh</button>
+              </div>
+              <div id="summaryGrid" class="summary-grid"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Search</h3>
+                <div class="inline-actions">
+                  <button id="searchFilesButton" class="ghost small">Files</button>
+                  <button id="searchTextButton" class="ghost small">Text</button>
+                </div>
+              </div>
+              <div id="resultList" class="result-list empty">Run a search to see matches.</div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Inspector</h3>
+                <button id="watchButton" class="ghost small">Watch</button>
+              </div>
+              <pre id="resultOutput" class="inspector">{}</pre>
+            </article>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>

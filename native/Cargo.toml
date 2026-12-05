@@ -1,0 +1,8 @@
+[workspace]
+members = ["citrusterm-kernel", "citrusterm-kernel-core", "citrusterm-tauri-shell"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+authors = ["CitrusTerm"]

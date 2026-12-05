@@ -1,0 +1,11 @@
+[package]
+name = "citrusterm-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust unified kernel for the CitrusTerm IDE thin-shell architecture."
+
+[dependencies]
+anyhow = "1"
+citrusterm-kernel-core = { path = "../citrusterm-kernel-core" }
+serde_json = "1"

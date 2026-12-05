@@ -1,0 +1,100 @@
+{
+  "package": {
+    "name": "citrusterm-ide-dev",
+    "authorName": "CitrusTerm"
+  },
+  "product": {
+    "nameShort": "CitrusTerm",
+    "nameLong": "CitrusTerm IDE",
+    "applicationName": "citrusterm",
+    "dataFolderName": ".citrusterm",
+    "win32MutexName": "citrusterm",
+    "serverApplicationName": "citrusterm-server",
+    "serverDataFolderName": ".citrusterm-server",
+    "tunnelApplicationName": "citrusterm-tunnel",
+    "win32DirName": "CitrusTerm",
+    "win32NameVersion": "CitrusTerm IDE",
+    "win32RegValueName": "CitrusTerm",
+    "win32x64AppId": "{{88C89B65-3511-4C3F-A52D-BD9DC1E1FFA2}",
+    "win32arm64AppId": "{{F397D8A4-FCE2-428A-BB1F-638446232B1B}",
+    "win32x64UserAppId": "{{721397E9-18BC-4714-8A67-7592553C7DA1}",
+    "win32arm64UserAppId": "{{68469304-E486-4F26-A6E8-2A9468E72788}",
+    "win32AppUserModelId": "CitrusTerm.IDE",
+    "win32ShellNameShort": "CitrusTerm",
+    "win32TunnelServiceMutex": "citrusterm-tunnelservice",
+    "win32TunnelMutex": "citrusterm-tunnel",
+    "darwinBundleIdentifier": "com.citrusterm.ide",
+    "darwinProfileUUID": "886F5951-CEC8-4BFA-8D94-2E97ACB4E3B0",
+    "darwinProfilePayloadUUID": "60F7081A-926A-4BCB-BD04-98D894CC2E19",
+    "linuxIconName": "citrusterm",
+    "urlProtocol": "citrusterm",
+    "defaultChatAgent": {
+      "extensionId": "",
+      "chatExtensionId": "",
+      "chatExtensionOutputId": "",
+      "chatExtensionOutputExtensionStateCommand": "",
+      "documentationUrl": "",
+      "skusDocumentationUrl": "",
+      "publicCodeMatchesUrl": "",
+      "manageSettingsUrl": "",
+      "managePlanUrl": "",
+      "manageOverageUrl": "",
+      "upgradePlanUrl": "",
+      "signUpUrl": "",
+      "termsStatementUrl": "",
+      "privacyStatementUrl": "",
+      "provider": {
+        "default": { "id": "", "name": "" },
+        "enterprise": { "id": "", "name": "" },
+        "google": { "id": "", "name": "" },
+        "apple": { "id": "", "name": "" }
+      },
+      "providerExtensionId": "",
+      "providerUriSetting": "",
+      "providerScopes": [],
+      "entitlementUrl": "",
+      "entitlementSignupLimitedUrl": "",
+      "tokenEntitlementUrl": "",
+      "mcpRegistryDataUrl": "",
+      "chatQuotaExceededContext": "",
+      "completionsQuotaExceededContext": "",
+      "walkthroughCommand": "",
+      "completionsMenuCommand": "",
+      "completionsRefreshTokenCommand": "",
+      "chatRefreshTokenCommand": "",
+      "generateCommitMessageCommand": "",
+      "resolveMergeConflictsCommand": "",
+      "completionsAdvancedSetting": "",
+      "completionsEnablementSetting": "",
+      "nextEditSuggestionsSetting": ""
+    }
+  },
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/citrusterm/citrusterm/blob/main/LICENSE",
+    "serverUrl": "https://github.com/citrusterm/citrusterm/blob/main/LICENSE"
+  },
+  "links": {
+    "reportIssueUrl": "https://github.com/citrusterm/citrusterm/issues/new"
+  },
+  "extensionsGallery": {
+    "serviceUrl": "https://open-vsx.org/vscode/gallery",
+    "itemUrl": "https://open-vsx.org/vscode/item"
+  },
+  "linkProtectionTrustedDomains": [
+    "https://open-vsx.org"
+  ],
+  "removeProductEntries": [
+    "trustedExtensionAuthAccess"
+  ],
+  "assets": {
+    "darwinIcon": "branding/assets/darwin/code.icns",
+    "linuxIcon": "branding/assets/linux/code.png",
+    "serverIcon192": "branding/assets/server/code-192.png",
+    "serverIcon512": "branding/assets/server/code-512.png",
+    "serverFavicon": "branding/assets/server/favicon.ico",
+    "win32Icon": "branding/assets/win32/code.ico",
+    "win32Tile70": "branding/assets/win32/code_70x70.png",
+    "win32Tile150": "branding/assets/win32/code_150x150.png"
+  }
+}
