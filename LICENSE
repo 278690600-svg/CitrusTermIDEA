@@ -1,13 +1,7 @@
 MIT License
 
 Copyright (c) 2026 CitrusTerm and contributors
-
-Portions of this repository are derived from Visual Studio Code OSS:
 Copyright (c) 2015 - present Microsoft Corporation
-
-Those portions are licensed under the MIT License. See
-`upstream/vscode/LICENSE.txt` for the full upstream license and
-`upstream/vscode/ThirdPartyNotices.txt` for the upstream third-party notices.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
